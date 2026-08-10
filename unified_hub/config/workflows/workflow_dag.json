@@ -1,0 +1,294 @@
+{
+  "version": "1.0",
+  "workflow_id": "comprehensive_security_assessment",
+  "description": "Multi-phase security assessment workflow with parallel execution, correlation, and unified reporting",
+  "phases": [
+    {
+      "phase_id": "phase_1_scope_auth",
+      "phase_name": "Scope & Authorization Check",
+      "sequence": 1,
+      "parallel": false,
+      "agents": ["Security Orchestrator"],
+      "description": "Gate-keeper: Validate scope, permissions, compliance constraints",
+      "outputs": {
+        "scope_definition": "Locked scope for entire workflow",
+        "auth_matrix": "Who can access what",
+        "compliance_constraints": "What findings must stay private/quarantined"
+      },
+      "success_criteria": "Scope approved, no permission conflicts",
+      "on_failure": "STOP workflow, report permission violations"
+    },
+    {
+      "phase_id": "phase_2_discovery",
+      "phase_name": "Asset & Surface Discovery",
+      "sequence": 2,
+      "parallel": false,
+      "agents": ["Security Recon Analyst", "ReconForge Orchestrator"],
+      "description": "Map all attack surfaces: endpoints, pages, cloud resources, systems",
+      "outputs": {
+        "endpoint_inventory": "List of all API endpoints",
+        "web_surface_map": "All web pages and forms",
+        "cloud_resources": "AWS/Azure/GCP resources",
+        "technology_stack": "Languages, frameworks, services"
+      },
+      "success_criteria": "Complete asset inventory captured",
+      "next_phase": "phase_3_recon_parallel"
+    },
+    {
+      "phase_id": "phase_3_recon_parallel",
+      "phase_name": "Parallel Reconnaissance (4 parallel streams)",
+      "sequence": 3,
+      "parallel": true,
+      "agents": [
+        "Surface Input Mapper",
+        "Security Arch Intel",
+        "Web Security Architect",
+        "Security Intel Hub"
+      ],
+      "description": "Parallel recon on discovered surfaces",
+      "parallel_streams": [
+        {
+          "stream_id": "stream_1_input_mapping",
+          "agents": ["Surface Input Mapper"],
+          "input_from": "phase_2",
+          "tasks": ["Map all inputs", "Identify validation boundaries"]
+        },
+        {
+          "stream_id": "stream_2_architecture",
+          "agents": ["Security Arch Intel"],
+          "input_from": "phase_2",
+          "tasks": ["Review architecture", "Identify trust boundaries"]
+        },
+        {
+          "stream_id": "stream_3_web_arch",
+          "agents": ["Web Security Architect"],
+          "input_from": "phase_2",
+          "tasks": ["Review web architecture", "Component assessment"]
+        },
+        {
+          "stream_id": "stream_4_threat_intel",
+          "agents": ["Security Intel Hub"],
+          "input_from": "discoveries",
+          "tasks": ["Enrich with threat intelligence", "Exploit availability check"]
+        }
+      ],
+      "success_criteria": "All parallel streams complete without critical blockers",
+      "next_phase": "phase_4_scanning_parallel"
+    },
+    {
+      "phase_id": "phase_4_scanning_parallel",
+      "phase_name": "Parallel Active Scanning (7 parallel streams)",
+      "sequence": 4,
+      "parallel": true,
+      "agents": [
+        "API Security Orchestrator",
+        "HTTP Security Tester",
+        "Secure Code Reviewer",
+        "Multi-Cloud Security",
+        "System Security Intel",
+        "Network Security Intel",
+        "Web Security Analyst"
+      ],
+      "description": "Multiple vulnerability scanners probe different domains in parallel",
+      "parallel_streams": [
+        {
+          "stream_id": "stream_api",
+          "agents": ["API Security Orchestrator"],
+          "target": "API endpoints",
+          "attacks": [
+            "Authentication bypass",
+            "Authorization flaws",
+            "IDOR",
+            "Mass assignment",
+            "API design flaws"
+          ]
+        },
+        {
+          "stream_id": "stream_http",
+          "agents": ["HTTP Security Tester"],
+          "target": "HTTP layer",
+          "attacks": ["Header injection", "CRLF", "HTTP desync", "Race conditions"]
+        },
+        {
+          "stream_id": "stream_code",
+          "agents": ["Secure Code Reviewer"],
+          "target": "Source code",
+          "attacks": ["Injection", "Crypto flaws", "Secrets", "Unsafe deserialization"]
+        },
+        {
+          "stream_id": "stream_cloud",
+          "agents": ["Multi-Cloud Security"],
+          "target": "AWS/Azure/GCP",
+          "attacks": ["IAM misconfigs", "Bucket exposure", "Encryption gaps"]
+        },
+        {
+          "stream_id": "stream_system",
+          "agents": ["System Security Intel"],
+          "target": "OS/hosts",
+          "attacks": ["Privilege escalation", "Patch gaps", "Hardening gaps"]
+        },
+        {
+          "stream_id": "stream_network",
+          "agents": ["Network Security Intel"],
+          "target": "Network perimeter",
+          "attacks": ["Segmentation gaps", "Firewall misconfigs", "Lateral movement"]
+        },
+        {
+          "stream_id": "stream_web",
+          "agents": ["Web Security Analyst"],
+          "target": "Web application",
+          "attacks": ["XSS", "CSRF", "Clickjacking", "DOM-based flaws"]
+        }
+      ],
+      "rate_limiting": {
+        "requests_per_minute": 60,
+        "per_agent": 10
+      },
+      "success_criteria": "All scanners complete within rate limits",
+      "next_phase": "phase_5_specialized_optional"
+    },
+    {
+      "phase_id": "phase_5_specialized_optional",
+      "phase_name": "Specialized Domain Scanning (Optional, conditional)",
+      "sequence": 5,
+      "parallel": true,
+      "agents": [
+        "Salesforce Security AI",
+        "IoT Security Intel",
+        "Wireless Security Intel",
+        "AI ML Security Mentor",
+        "Abuse Crypto Reviewer",
+        "Voice AI Red Team",
+        "Prompt Scenario Agent"
+      ],
+      "description": "Deep-dive into specialized domains IF stack matches",
+      "conditional_activation": {
+        "Salesforce Security AI": "IF found Salesforce in tech stack THEN activate",
+        "IoT Security Intel": "IF found IoT devices THEN activate",
+        "Wireless Security Intel": "IF found WiFi/BLE THEN activate",
+        "AI ML Security Mentor": "IF found ML models/inference endpoints THEN activate",
+        "Abuse Crypto Reviewer": "IF found custom crypto THEN activate",
+        "Voice AI Red Team": "IF found voice interface THEN activate",
+        "Prompt Scenario Agent": "IF found LLM endpoints THEN activate"
+      },
+      "success_criteria": "All activated scanners complete",
+      "next_phase": "phase_6_correlation"
+    },
+    {
+      "phase_id": "phase_6_correlation",
+      "phase_name": "Cross-Domain Correlation & Risk Aggregation",
+      "sequence": 6,
+      "parallel": false,
+      "agents": [
+        "Security Orchestrator",
+        "Threat Model Mentor",
+        "Zero Trust Enforcer",
+        "Security Drift Monitor",
+        "Auth Access Playbook"
+      ],
+      "description": "Correlate findings across domains, build attack paths, validate Zero Trust",
+      "correlation_tasks": [
+        {
+          "task": "Correlate findings",
+          "agent": "Security Orchestrator",
+          "input": "All findings from phases 2-5",
+          "output": "Systemic risks, cascading vulnerabilities"
+        },
+        {
+          "task": "Build attack paths",
+          "agent": "Threat Model Mentor",
+          "input": "Correlated findings",
+          "output": "End-to-end attack scenarios"
+        },
+        {
+          "task": "Validate Zero Trust",
+          "agent": "Zero Trust Enforcer",
+          "input": "Access policies, findings",
+          "output": "Zero Trust violations"
+        },
+        {
+          "task": "Check compliance drift",
+          "agent": "Security Drift Monitor",
+          "input": "Current findings vs baselines",
+          "output": "Drift violations"
+        },
+        {
+          "task": "Identity & access gaps",
+          "agent": "Auth Access Playbook",
+          "input": "IAM findings",
+          "output": "MFA gaps, credential exposure"
+        }
+      ],
+      "success_criteria": "Unified risk score computed, attack paths modeled",
+      "next_phase": "phase_7_reporting"
+    },
+    {
+      "phase_id": "phase_7_reporting",
+      "phase_name": "Validation, Prioritization & Report Generation",
+      "sequence": 7,
+      "parallel": false,
+      "agents": [
+        "Security Report Critic",
+        "Security Report Griller",
+        "Pentest Evidence Coach",
+        "Security Scenario Planner"
+      ],
+      "description": "Validate findings, generate reports, prepare remediation roadmap",
+      "reporting_tasks": [
+        {
+          "task": "Validate findings",
+          "agent": "Security Report Critic",
+          "input": "All findings",
+          "output": "Validated findings with confidence scoring"
+        },
+        {
+          "task": "Generate reports",
+          "agent": "Security Report Griller",
+          "input": "Validated findings",
+          "output": ["findings.xlsx", "findings.html", "findings.sarif", "findings.md"]
+        },
+        {
+          "task": "Evidence review",
+          "agent": "Pentest Evidence Coach",
+          "input": "Validated findings",
+          "output": "Evidence checklist, proof-of-concept validation"
+        },
+        {
+          "task": "Scenario planning",
+          "agent": "Security Scenario Planner",
+          "input": "Validated findings",
+          "output": "Business impact scenarios, remediation priority"
+        }
+      ],
+      "outputs": {
+        "evidence_ndjson": "evidence/findings.ndjson",
+        "excel_report": "reports/findings.xlsx",
+        "html_report": "reports/findings.html",
+        "sarif_report": "reports/findings.sarif",
+        "markdown_report": "reports/findings.md",
+        "summary_json": "reports/summary.json"
+      },
+      "success_criteria": "All reports generated without validation errors",
+      "final_phase": true
+    }
+  ],
+  "error_handling": {
+    "on_agent_failure": "Log error, skip agent, continue workflow (resilient mode)",
+    "on_critical_finding": "Auto-escalate to Security Orchestrator for emergency priority",
+    "on_scope_violation": "STOP workflow immediately, quarantine sensitive findings",
+    "on_permission_denied": "Mark finding as 'requires_authorization', continue with other findings"
+  },
+  "monitoring": {
+    "log_file": "logs/workflow.log",
+    "heartbeat_interval_seconds": 30,
+    "timeout_per_agent_minutes": 45,
+    "max_concurrent_agents": 7,
+    "rate_limit_global": "200 requests/minute"
+  },
+  "state_checkpoints": {
+    "checkpoint_1_discovery": "After phase_2_discovery completes",
+    "checkpoint_2_scanning": "After phase_4_scanning_parallel completes",
+    "checkpoint_3_correlation": "After phase_6_correlation completes",
+    "checkpoint_4_final": "After phase_7_reporting completes"
+  }
+}

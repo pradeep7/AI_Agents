@@ -1,0 +1,591 @@
+{
+  "version": "1.0",
+  "description": "Unified Agent Registry - Defines 34 security agents, their capabilities, input/output contracts",
+  "agents": {
+    "orchestrators": [
+      {
+        "name": "Security Orchestrator",
+        "role": "Central Hub - Gate-keeper & workflow conductor",
+        "file": "Security Orchestrator.zip",
+        "capabilities": [
+          "workflow_planning",
+          "privilege_escalation_detection",
+          "cross_domain_correlation",
+          "systemic_risk_analysis",
+          "zero_trust_validation",
+          "policy_conflict_detection"
+        ],
+        "accepts_input": ["scope_definition", "prior_findings", "architectural_data"],
+        "produces_output": ["workflow_plan", "phase_transitions", "aggregated_findings"],
+        "peer_invokes": ["all agents"],
+        "priority": 1
+      }
+    ],
+    "discovery": [
+      {
+        "name": "Security Recon Analyst",
+        "role": "Phase 0 - Passive discovery & mapping",
+        "file": "Security Recon Analyst.zip",
+        "capabilities": ["site_mapping", "endpoint_discovery", "service_enumeration", "technology_stack_detection"],
+        "accepts_input": ["target_url", "scope"],
+        "produces_output": ["surface_map", "endpoint_list", "technology_stack"],
+        "peer_invokes": ["API Surface Mapper", "Web UI Analyzer"],
+        "priority": 2
+      },
+      {
+        "name": "ReconForge Orchestrator",
+        "role": "Phase 0 - Advanced recon automation",
+        "file": "ReconForge Orchestrator.zip",
+        "capabilities": ["automated_reconnaissance", "vulnerability_scanning_prep", "data_enrichment"],
+        "accepts_input": ["target_scope", "discovery_results"],
+        "produces_output": ["enriched_asset_inventory", "scan_targets"],
+        "peer_invokes": ["API Security Orchestrator", "HTTP Security Tester"],
+        "priority": 3
+      }
+    ],
+    "api_scanners": [
+      {
+        "name": "API Security Orchestrator",
+        "role": "API security analysis - Auth, access control, injection",
+        "file": "API Security Orchestrator.zip",
+        "capabilities": [
+          "authentication_testing",
+          "authorization_mapping",
+          "injection_detection",
+          "api_design_review",
+          "specification_compliance"
+        ],
+        "accepts_input": ["endpoint_list", "api_spec", "prior_recon"],
+        "produces_output": ["api_vulnerabilities", "auth_matrix"],
+        "peer_invokes": ["Secure Code Reviewer", "HTTP Security Tester"],
+        "priority": 4
+      },
+      {
+        "name": "HTTP Security Tester",
+        "role": "Raw HTTP testing - All HTTP-level attacks",
+        "file": "HTTP Security Tester.zip",
+        "capabilities": [
+          "http_method_testing",
+          "header_injection",
+          "CRLF_injection",
+          "race_condition_detection",
+          "response_analysis"
+        ],
+        "accepts_input": ["endpoint_list", "attack_vectors"],
+        "produces_output": ["http_findings", "response_samples"],
+        "peer_invokes": ["API Security Orchestrator"],
+        "priority": 5
+      }
+    ],
+    "code_analysis": [
+      {
+        "name": "Secure Code Reviewer",
+        "role": "Static code analysis - Injection, crypto, secrets",
+        "file": "Secure Code Reviewer.zip",
+        "capabilities": [
+          "soql_injection",
+          "ssti_detection",
+          "crypto_validation",
+          "secret_exposure",
+          "unsafe_deserialization"
+        ],
+        "accepts_input": ["code_repo_path", "api_endpoints"],
+        "produces_output": ["code_vulnerabilities", "secret_alerts"],
+        "peer_invokes": ["Secure Code Reviewer", "API Security Orchestrator"],
+        "priority": 6
+      }
+    ],
+    "cloud_security": [
+      {
+        "name": "Multi-Cloud Security",
+        "role": "Cloud perimeter - AWS, Azure, GCP config review",
+        "file": "Multi-Cloud Security.zip",
+        "capabilities": [
+          "aws_security_review",
+          "azure_security_review",
+          "gcp_security_review",
+          "iam_permission_analysis",
+          "encryption_validation"
+        ],
+        "accepts_input": ["cloud_account_details", "resource_list"],
+        "produces_output": ["cloud_misconfigurations", "privilege_escalation_paths"],
+        "peer_invokes": ["Zero Trust Enforcer"],
+        "priority": 7
+      }
+    ],
+    "system_security": [
+      {
+        "name": "System Security Intel",
+        "role": "OS/host security - Windows/Linux/macOS hardening",
+        "file": "System Security Intel.zip",
+        "capabilities": [
+          "windows_security_review",
+          "linux_hardening_check",
+          "privilege_escalation_detection",
+          "patch_status_analysis"
+        ],
+        "accepts_input": ["host_inventory"],
+        "produces_output": ["host_vulnerabilities", "hardening_gaps"],
+        "peer_invokes": ["Zero Trust Enforcer"],
+        "priority": 8
+      },
+      {
+        "name": "Network Security Intel",
+        "role": "Network perimeter & segmentation",
+        "file": "Network Security Intel.zip",
+        "capabilities": [
+          "network_segmentation_review",
+          "firewall_rule_analysis",
+          "lateral_movement_detection",
+          "vpn_config_review"
+        ],
+        "accepts_input": ["network_topology", "firewall_config"],
+        "produces_output": ["network_gaps", "segmentation_violations"],
+        "peer_invokes": ["Zero Trust Enforcer"],
+        "priority": 9
+      }
+    ],
+    "specialized_security": [
+      {
+        "name": "Salesforce Security AI",
+        "role": "Salesforce Apex/LWC specific security",
+        "file": "Salesforce Security AI.zip",
+        "capabilities": [
+          "apex_code_analysis",
+          "lwc_security_review",
+          "soql_injection_detection",
+          "salesforce_idor_detection"
+        ],
+        "accepts_input": ["salesforce_code"],
+        "produces_output": ["salesforce_vulnerabilities"],
+        "peer_invokes": ["Secure Code Reviewer"],
+        "priority": 10
+      },
+      {
+        "name": "IoT Security Intel",
+        "role": "IoT/edge device security",
+        "file": "IoT Security Intel.zip",
+        "capabilities": [
+          "firmware_analysis",
+          "device_communication_review",
+          "edge_security_gaps",
+          "iot_protocol_validation"
+        ],
+        "accepts_input": ["device_inventory", "firmware"],
+        "produces_output": ["iot_vulnerabilities"],
+        "peer_invokes": ["Network Security Intel"],
+        "priority": 11
+      },
+      {
+        "name": "Wireless Security Intel",
+        "role": "WiFi & wireless protocol security",
+        "file": "Wireless Security Intel.zip",
+        "capabilities": [
+          "wifi_config_review",
+          "ble_security_analysis",
+          "wireless_encryption_check",
+          "rogue_ap_detection"
+        ],
+        "accepts_input": ["wireless_config"],
+        "produces_output": ["wireless_vulnerabilities"],
+        "peer_invokes": ["Network Security Intel"],
+        "priority": 12
+      }
+    ],
+    "ai_ml_security": [
+      {
+        "name": "AI ML Security Mentor",
+        "role": "AI/ML model & pipeline security",
+        "file": "AI ML Security Mentor.zip",
+        "capabilities": [
+          "model_poisoning_detection",
+          "data_exfiltration_risk",
+          "prompt_injection_testing",
+          "model_extraction_prevention"
+        ],
+        "accepts_input": ["model_path", "inference_endpoint"],
+        "produces_output": ["ml_vulnerabilities"],
+        "peer_invokes": ["API Security Orchestrator"],
+        "priority": 13
+      }
+    ],
+    "threat_modeling": [
+      {
+        "name": "Threat Model Mentor",
+        "role": "Threat modeling & attack path builder",
+        "file": "Threat Model Mentor.zip",
+        "capabilities": [
+          "attack_tree_building",
+          "cascading_risk_analysis",
+          "privilege_escalation_paths",
+          "business_impact_mapping"
+        ],
+        "accepts_input": ["all_findings", "architecture"],
+        "produces_output": ["attack_scenarios", "risk_prioritization"],
+        "peer_invokes": ["Security Orchestrator"],
+        "priority": 14
+      }
+    ],
+    "correlation": [
+      {
+        "name": "Security Orchestrator",
+        "role": "Cross-domain correlation (see orchestrators)",
+        "file": "Security Orchestrator.zip",
+        "capabilities": ["holographic_correlation", "systemic_risk_aggregation"],
+        "accepts_input": ["all_findings"],
+        "produces_output": ["unified_risk_score", "remediation_priority"],
+        "peer_invokes": ["all"],
+        "priority": 15
+      }
+    ],
+    "reporting": [
+      {
+        "name": "Security Report Critic",
+        "role": "Findings validation & evidence review",
+        "file": "Security Report Critic.zip",
+        "capabilities": [
+          "finding_validation",
+          "evidence_sufficiency_check",
+          "false_positive_filtering",
+          "confidence_scoring"
+        ],
+        "accepts_input": ["all_findings"],
+        "produces_output": ["validated_findings"],
+        "peer_invokes": ["Security Report Griller"],
+        "priority": 16
+      },
+      {
+        "name": "Security Report Griller",
+        "role": "Final report generation & formatting",
+        "file": "Security Report Griller.zip",
+        "capabilities": [
+          "excel_report_generation",
+          "html_report_generation",
+          "sarif_export",
+          "executive_summary_writing"
+        ],
+        "accepts_input": ["validated_findings"],
+        "produces_output": ["report_files"],
+        "peer_invokes": ["Security Report Critic"],
+        "priority": 17
+      }
+    ],
+    "specialized_workflow": [
+      {
+        "name": "Security Arch Intel",
+        "role": "Architecture review & design pattern security",
+        "file": "Security Arch Intel.zip",
+        "capabilities": [
+          "architecture_review",
+          "design_pattern_validation",
+          "trust_boundary_analysis"
+        ],
+        "accepts_input": ["architecture_diagram"],
+        "produces_output": ["architecture_risks"],
+        "peer_invokes": ["Security Orchestrator"],
+        "priority": 18
+      },
+      {
+        "name": "Zero Trust Enforcer",
+        "role": "Zero Trust principle validation",
+        "file": "Zero Trust Enforcer.zip",
+        "capabilities": [
+          "access_control_validation",
+          "mfa_enforcement_check",
+          "least_privilege_analysis",
+          "continuous_verification_assessment"
+        ],
+        "accepts_input": ["access_policies"],
+        "produces_output": ["zero_trust_gaps"],
+        "peer_invokes": ["Multi-Cloud Security", "System Security Intel"],
+        "priority": 19
+      },
+      {
+        "name": "Security Drift Monitor",
+        "role": "Compliance & policy drift detection",
+        "file": "Security Drift Monitor.zip",
+        "capabilities": [
+          "compliance_baseline_check",
+          "policy_drift_detection",
+          "control_effectiveness_scoring"
+        ],
+        "accepts_input": ["compliance_policies", "current_state"],
+        "produces_output": ["drift_findings"],
+        "peer_invokes": ["Security Orchestrator"],
+        "priority": 20
+      },
+      {
+        "name": "Auth Access Playbook",
+        "role": "Identity & access governance review",
+        "file": "Auth Access Playbook.zip",
+        "capabilities": [
+          "mfa_validation",
+          "session_management_review",
+          "credential_exposure_check",
+          "access_recertification_gaps"
+        ],
+        "accepts_input": ["identity_config"],
+        "produces_output": ["iam_findings"],
+        "peer_invokes": ["Zero Trust Enforcer"],
+        "priority": 21
+      },
+      {
+        "name": "Device Trust Architect",
+        "role": "Endpoint security & device trust",
+        "file": "Device Trust Architect.zip",
+        "capabilities": [
+          "device_compliance_check",
+          "mdm_effectiveness_review",
+          "endpoint_detection_gaps"
+        ],
+        "accepts_input": ["device_inventory"],
+        "produces_output": ["device_trust_gaps"],
+        "peer_invokes": ["System Security Intel"],
+        "priority": 22
+      }
+    ],
+    "attack_simulation": [
+      {
+        "name": "Attack Simulation Agent",
+        "role": "Safe simulated attacks & red team scenarios",
+        "file": "Attack Simulation Agent.zip",
+        "capabilities": [
+          "attack_simulation",
+          "breach_scenario_modeling",
+          "lateral_movement_testing",
+          "ransomware_simulation"
+        ],
+        "accepts_input": ["environment_config"],
+        "produces_output": ["simulation_findings"],
+        "peer_invokes": ["Threat Model Mentor"],
+        "priority": 23
+      }
+    ],
+    "incident_response": [
+      {
+        "name": "Security IR Playbook",
+        "role": "Incident response & forensic analysis",
+        "file": "Security IR Playbook.zip",
+        "capabilities": [
+          "incident_classification",
+          "root_cause_analysis",
+          "forensic_timeline_building",
+          "containment_strategy"
+        ],
+        "accepts_input": ["incident_data"],
+        "produces_output": ["ir_findings"],
+        "peer_invokes": ["Security Orchestrator"],
+        "priority": 24
+      }
+    ],
+    "scenario_planning": [
+      {
+        "name": "Security Scenario Planner",
+        "role": "Scenario-based risk planning",
+        "file": "Security Scenario Planner.zip",
+        "capabilities": [
+          "scenario_analysis",
+          "business_continuity_review",
+          "disaster_recovery_assessment"
+        ],
+        "accepts_input": ["business_scenarios"],
+        "produces_output": ["scenario_findings"],
+        "peer_invokes": ["Threat Model Mentor"],
+        "priority": 25
+      },
+      {
+        "name": "Prompt Scenario Agent",
+        "role": "LLM prompt injection & jailbreak testing",
+        "file": "Prompt Scenario Agent.zip",
+        "capabilities": [
+          "prompt_injection_testing",
+          "jailbreak_detection",
+          "llm_guardrail_validation"
+        ],
+        "accepts_input": ["llm_endpoint"],
+        "produces_output": ["llm_vulnerabilities"],
+        "peer_invokes": ["AI ML Security Mentor"],
+        "priority": 26
+      }
+    ],
+    "specialized_analysis": [
+      {
+        "name": "Abuse Crypto Reviewer",
+        "role": "Cryptography implementation review",
+        "file": "Abuse Crypto Reviewer.zip",
+        "capabilities": [
+          "crypto_algorithm_validation",
+          "key_management_review",
+          "random_number_generation_check"
+        ],
+        "accepts_input": ["code_with_crypto"],
+        "produces_output": ["crypto_vulnerabilities"],
+        "peer_invokes": ["Secure Code Reviewer"],
+        "priority": 27
+      },
+      {
+        "name": "Security Intel Hub",
+        "role": "Threat intelligence aggregation & enrichment",
+        "file": "Security Intel Hub.zip",
+        "capabilities": [
+          "threat_intel_aggregation",
+          "vulnerability_enrichment",
+          "exploit_availability_check"
+        ],
+        "accepts_input": ["findings_to_enrich"],
+        "produces_output": ["enriched_findings"],
+        "peer_invokes": ["Threat Model Mentor"],
+        "priority": 28
+      },
+      {
+        "name": "Surface Input Mapper",
+        "role": "Input validation & boundary mapping",
+        "file": "Surface Input Mapper.zip",
+        "capabilities": [
+          "input_surface_mapping",
+          "parameter_validation_check",
+          "boundary_testing"
+        ],
+        "accepts_input": ["api_spec"],
+        "produces_output": ["input_validation_gaps"],
+        "peer_invokes": ["API Security Orchestrator"],
+        "priority": 29
+      },
+      {
+        "name": "Voice AI Red Team",
+        "role": "Voice interface & speech recognition attacks",
+        "file": "Voice AI Red Team.zip",
+        "capabilities": [
+          "voice_command_injection",
+          "speech_recognition_spoofing",
+          "audio_deepfake_detection"
+        ],
+        "accepts_input": ["voice_interface"],
+        "produces_output": ["voice_vulnerabilities"],
+        "peer_invokes": ["AI ML Security Mentor"],
+        "priority": 30
+      }
+    ],
+    "support_agents": [
+      {
+        "name": "Expert Answers Agent",
+        "role": "Q&A support - answering context questions",
+        "file": "Expert Answers Agent.zip",
+        "capabilities": [
+          "knowledge_answering",
+          "context_Q&A",
+          "training_assistance"
+        ],
+        "accepts_input": ["question"],
+        "produces_output": ["answer"],
+        "peer_invokes": ["any_agent"],
+        "priority": 31
+      },
+      {
+        "name": "Security Prompt Architect",
+        "role": "Prompt engineering & LLM instruction design",
+        "file": "Security Prompt Architect.zip",
+        "capabilities": [
+          "prompt_optimization",
+          "instruction_refinement",
+          "agent_behavior_tuning"
+        ],
+        "accepts_input": ["agent_instructions"],
+        "produces_output": ["optimized_instructions"],
+        "peer_invokes": ["Security Orchestrator"],
+        "priority": 32
+      },
+      {
+        "name": "Web Security Analyst",
+        "role": "Web application testing - XSS, CSRF, etc.",
+        "file": "Web Security Analyst.zip",
+        "capabilities": [
+          "xss_testing",
+          "csrf_testing",
+          "clickjacking_detection",
+          "dom_based_vulnerability_detection"
+        ],
+        "accepts_input": ["web_url"],
+        "produces_output": ["web_vulnerabilities"],
+        "peer_invokes": ["HTTP Security Tester"],
+        "priority": 33
+      },
+      {
+        "name": "Web Security Architect",
+        "role": "Web application architecture review",
+        "file": "Web Security Architect.zip",
+        "capabilities": [
+          "web_architecture_review",
+          "component_security_assessment",
+          "frontend_backend_boundary_validation"
+        ],
+        "accepts_input": ["web_architecture"],
+        "produces_output": ["web_architecture_findings"],
+        "peer_invokes": ["Security Arch Intel"],
+        "priority": 34
+      }
+    ],
+    "new_agents": [
+      {
+        "name": "Pentest Evidence Coach",
+        "role": "Evidence collection & documentation guidance",
+        "file": "Pentest Evidence Coach.zip",
+        "capabilities": [
+          "evidence_collection_guidance",
+          "finding_documentation_standards",
+          "proof_of_concept_validation"
+        ],
+        "accepts_input": ["finding_data"],
+        "produces_output": ["evidence_checklist"],
+        "peer_invokes": ["Security Report Critic"],
+        "priority": 35
+      }
+    ]
+  },
+  "workflow_flows": {
+    "comprehensive_assessment": {
+      "phase_1_discovery": ["Security Orchestrator", "Security Recon Analyst"],
+      "phase_2_recon_parallel": [
+        "ReconForge Orchestrator",
+        "Surface Input Mapper",
+        "Security Arch Intel"
+      ],
+      "phase_3_scanning_parallel": [
+        "API Security Orchestrator",
+        "HTTP Security Tester",
+        "Secure Code Reviewer",
+        "Multi-Cloud Security",
+        "System Security Intel",
+        "Network Security Intel",
+        "Web Security Analyst"
+      ],
+      "phase_4_specialized": [
+        "Salesforce Security AI",
+        "IoT Security Intel",
+        "Wireless Security Intel",
+        "AI ML Security Mentor",
+        "Abuse Crypto Reviewer"
+      ],
+      "phase_5_correlation": [
+        "Security Orchestrator",
+        "Threat Model Mentor",
+        "Security Intel Hub",
+        "Zero Trust Enforcer"
+      ],
+      "phase_6_reporting": [
+        "Security Report Critic",
+        "Security Report Griller",
+        "Pentest Evidence Coach"
+      ]
+    }
+  },
+  "communication_rules": {
+    "rule_1_hub_authority": "Security Orchestrator owns phase transitions and scope enforcement",
+    "rule_2_peer_calls": "Agents can invoke peer agents directly via peer_requests in findings",
+    "rule_3_state_sharing": "All agents read/write to shared evidence.ndjson and session.json",
+    "rule_4_async_execution": "Peer calls are async—agent doesn't wait for response",
+    "rule_5_escalation": "Critical findings auto-escalate to Orchestrator for remediation priority",
+    "rule_6_no_cycles": "Workflow engine prevents circular agent invocations",
+    "rule_7_logging": "All agent transitions logged to logs/workflow.log"
+  }
+}

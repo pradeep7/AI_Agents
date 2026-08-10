@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Unified Security Finding Schema",
+  "description": "Canonical schema for all 34 agents to write findings. One finding per line (NDJSON format).",
+  "type": "object",
+  "required": ["id", "timestamp", "agent", "finding_type", "severity", "title", "description"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique finding ID (UUID or agent_name:finding_count)",
+      "example": "API-Scanner-001"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When finding was detected (ISO 8601)"
+    },
+    "agent": {
+      "type": "string",
+      "description": "Agent name that discovered/confirmed finding",
+      "example": "API Security Orchestrator"
+    },
+    "finding_type": {
+      "type": "string",
+      "enum": [
+        "authentication",
+        "authorization",
+        "injection",
+        "broken_crypto",
+        "data_exposure",
+        "mass_assignment",
+        "broken_object_level",
+        "broken_function_level",
+        "api_design",
+        "ui_security",
+        "cloud_config",
+        "code_quality",
+        "iot_vulnerability",
+        "ai_ml_security",
+        "network_segmentation",
+        "incident_response",
+        "policy_violation"
+      ],
+      "description": "OWASP API Top 10 + system categories"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"],
+      "description": "Risk severity (uppercase for compatibility)"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW"],
+      "description": "Finding confidence based on evidence"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short, actionable title",
+      "example": "Unauthenticated API endpoint allows data access"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed explanation of finding"
+    },
+    "impact": {
+      "type": "string",
+      "description": "Business/technical impact if exploited"
+    },
+    "target": {
+      "type": "object",
+      "description": "What was tested",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["endpoint", "page", "function", "cloud_resource", "iot_device", "ai_model"],
+          "description": "Target category"
+        },
+        "url": {
+          "type": "string",
+          "description": "API endpoint or web URL"
+        },
+        "path": {
+          "type": "string",
+          "description": "File path for code findings"
+        },
+        "line": {
+          "type": "integer",
+          "description": "Line number (1-based)"
+        },
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, etc.)"
+        },
+        "resource_id": {
+          "type": "string",
+          "description": "Cloud resource ARN/ID"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Proof of finding",
+      "properties": {
+        "http_request": {
+          "type": "string",
+          "description": "Raw HTTP request that triggered finding"
+        },
+        "http_response": {
+          "type": "string",
+          "description": "Response that confirmed vulnerability"
+        },
+        "status_code": {
+          "type": "integer",
+          "description": "HTTP status code"
+        },
+        "payload": {
+          "type": "string",
+          "description": "Test payload used"
+        },
+        "screenshot_path": {
+          "type": "string",
+          "description": "Path to screenshot evidence"
+        },
+        "code_snippet": {
+          "type": "string",
+          "description": "Relevant code excerpt"
+        },
+        "log_entry": {
+          "type": "string",
+          "description": "System log that confirms issue"
+        }
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "description": "How to fix",
+      "properties": {
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Remediation priority (1=urgent, 10=nice-to-have)"
+        },
+        "recommendation": {
+          "type": "string",
+          "description": "Specific fix steps"
+        },
+        "owasp_reference": {
+          "type": "string",
+          "description": "OWASP Top 10 / API Top 10 mapping"
+        },
+        "cwe_id": {
+          "type": "string",
+          "description": "CWE identifier"
+        }
+      }
+    },
+    "correlation": {
+      "type": "object",
+      "description": "Links to related findings",
+      "properties": {
+        "related_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of related findings"
+        },
+        "root_cause_of": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Findings this one enables"
+        },
+        "cascading_risk": {
+          "type": "string",
+          "description": "How this chains to other vulnerabilities"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Extra context",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "Workflow session ID"
+        },
+        "workflow": {
+          "type": "string",
+          "description": "Workflow name/phase"
+        },
+        "test_case_id": {
+          "type": "string",
+          "description": "Test case identifier"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Custom tags for filtering"
+        }
+      }
+    },
+    "peer_requests": {
+      "type": "array",
+      "description": "Requests to other agents for follow-up analysis",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_agent": {
+            "type": "string",
+            "description": "Agent name to invoke"
+          },
+          "request": {
+            "type": "string",
+            "description": "What to analyze"
+          },
+          "finding_id": {
+            "type": "string",
+            "description": "This finding's ID"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "session_id": "sess_20260810_001",
+  "workflow_name": "comprehensive_security_assessment",
+  "started_at": "2026-08-10T14:32:00Z",
+  "status": "ACTIVE",
+  "current_phase": "discovery",
+  "current_agent": "Security Orchestrator",
+  "scope": {
+    "target_url": "https://api.example.com",
+    "target_type": "api",
+    "environments": ["staging"],
+    "auth_type": "bearer_token",
+    "auth_token_hash": "sha256:abc123...",
+    "scope_description": "Full stack API security assessment"
+  },
+  "permissions": {
+    "authorized_domains": ["api.example.com", "*.example.com"],
+    "authorized_methods": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    "rate_limit_per_minute": 60,
+    "rate_limit_per_hour": 1000,
+    "do_not_touch_endpoints": [],
+    "do_not_access_pii": true,
+    "destructive_tests_allowed": false
+  },
+  "execution_plan": {
+    "phases": [
+      "discovery",
+      "recon_parallel",
+      "scanning_parallel",
+      "correlation",
+      "threat_modeling",
+      "reporting"
+    ],
+    "next_phase": "recon_parallel",
+    "agents_in_phase": ["API Surface Mapper", "Web UI Analyzer", "Cloud Account Mapper"],
+    "estimated_duration_minutes": 120
+  },
+  "findings_summary": {
+    "total_findings": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "evidence_ndjson_path": "evidence/findings.ndjson"
+  },
+  "agent_progress": {
+    "Security Orchestrator": {
+      "status": "ACTIVE",
+      "started_at": "2026-08-10T14:32:00Z",
+      "findings_count": 0,
+      "last_heartbeat": "2026-08-10T14:33:45Z"
+    }
+  },
+  "contextual_knowledge": {
+    "organization": "Example Corp",
+    "industry": "fintech",
+    "compliance_frameworks": ["PCI-DSS", "SOC2"],
+    "internal_standards": [],
+    "threat_models": []
+  },
+  "state_metadata": {
+    "created_by": "User",
+    "last_updated": "2026-08-10T14:33:45Z",
+    "version": "1.0",
+    "locked_for_editing": false
+  }
+}

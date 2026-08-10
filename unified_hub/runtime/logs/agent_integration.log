@@ -1,0 +1,181 @@
+UNIFIED AGENT INTEGRATION REPORT - v2
+Timestamp: 2026-08-10T19:13:19.851751
+
+SUMMARY:
+- Total Agents:     34
+- Extracted:        34/34
+- Updated:          34/34
+- Rezipped:         34/34
+- Failed:           0/34
+
+DETAILED RESULTS:
+
+✓ AI ML Security Mentor.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ API Security Orchestrator.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Abuse Crypto Reviewer.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Attack Simulation Agent.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Auth Access Playbook.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Device Trust Architect.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Expert Answers Agent.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ HTTP Security Tester.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ IoT Security Intel.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Multi-Cloud Security.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Network Security Intel.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Pentest Evidence Coach.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Prompt Scenario Agent.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ ReconForge Orchestrator.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Salesforce Security AI.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Secure Code Reviewer.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Arch Intel.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Drift Monitor.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security IR Playbook.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Intel Hub.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Orchestrator.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Prompt Architect.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Recon Analyst.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Report Critic.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Report Griller.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Security Scenario Planner.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Surface Input Mapper.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ System Security Intel.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Threat Model Mentor.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Voice AI Red Team.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Web Security Analyst.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Web Security Architect.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Wireless Security Intel.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
+
+✓ Zero Trust Enforcer.zip
+   Extracted: True
+   Updated:   True
+   Rezipped:  True
